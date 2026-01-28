@@ -1,36 +1,51 @@
+/* ===== Global Reset & Layout ===== */
 body, html {
   width: 100%;
   height: 100%;
-  margin: 0;
   overflow: hidden;
   font:
     14px "Open Sans",
     sans-serif;
   background-color: beige;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
 }
 
+.videoContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== UI Elements ===== */
 button {
   display: flex;
   margin: 0;
 }
 
-h1 {
-  color: red;
+
+#pipButton {
+  display: none; /* Hidden by default, shown if PIP is supported */
 }
 
-/* Styles specific to Picture-in-Picture mode */
+/* ===== Picture-in-Picture specific styles ===== */
 @media all and (display-mode: picture-in-picture) {
+  /* PIP - Page wrapper */
   body {
     background-color: #033CB2;
     box-sizing: border-box;
     padding: 10px;
   }
 
+  /* PIP - Headings */
   h3 {
     padding: 0;
     margin: 0;
   }
 
+  /* PIP - Player container */
   #player {
     box-sizing: border-box;
     width: 100%;
@@ -39,6 +54,7 @@ h1 {
     padding: 5px;
   }
 
+  /* PIP - Video area */
   .videoContainer {
     width: 100%;
     display: flex;
@@ -48,10 +64,10 @@ h1 {
     box-sizing: border-box;
     background-color: #607EBD;
     box-shadow: inset 0 -10px 15px rgba(0, 0, 0, 0.4);
-    box-sizing: border-box;
     padding-top: 10px;
   }
 
+  /* PIP - Title / Close */
   #title {
     font-size: 20px;   
     font-family: 'IBM Plex Sans';
@@ -66,18 +82,21 @@ h1 {
     cursor: pointer;
   }
 
+  /* PIP - Video element */
   #video {
-  width: 100%;       /* 90% of parent container */
-  height: auto;     /* keeps aspect ratio */
-  display: block;   /* removes inline spacing issues */
-  max-width: 100%;  /* optional: don’t exceed parent width */
-}
+    width: 100%;       /* 90% of parent container */
+    height: auto;     /* keeps aspect ratio */
+    display: block;   /* removes inline spacing issues */
+    max-width: 100%;  /* optional: don’t exceed parent width */
+  }
+
+  /* PIP - Controls layout */
   .controlsContainer {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
   }
 
   .playPauseButton {
@@ -87,7 +106,7 @@ h1 {
     align-items: center;
   }
 
-  /* Circular Windows Media Player–style play/pause button */
+  /* PIP - Play/Pause control visuals */
   .playPauseButton button,
   #playPause {
     width: 45px;
@@ -137,6 +156,7 @@ h1 {
     transform: translateX(-6px);
   }
 
+  /* PIP - Seek / Volume */
   #seekBar {
     width: 97%;
     accent-color: #d6e2ff;
@@ -147,7 +167,7 @@ h1 {
     accent-color: rgb(67, 224, 67);
   }
 
-  /* Circular mute button matching play/pause */
+  /* PIP - Mute button visuals */
   #mute {
     width: 30px;
     height: 30px;
@@ -177,6 +197,7 @@ h1 {
     box-shadow: 0 3px 0 rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.3);
   }
 
+  /* PIP - Remaining controls layout */
   .restOfControls {
     flex: 4;
   }
@@ -201,12 +222,11 @@ h1 {
   }
 
   .topBar {
-  display: flex;
-  margin: 0;
-  justify-content: space-between;
-  padding-bottom: 3px;
+    display: flex;
+    margin: 0;
+    justify-content: space-between;
+    padding-bottom: 3px;
   }
-
 }
 
 

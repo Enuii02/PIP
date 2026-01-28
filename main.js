@@ -1,3 +1,8 @@
+if ("documentPictureInPicture" in window) {
+  document.querySelector(".no-picture-in-picture").remove();
+  document.querySelector("#pipButton").style.display = "block";
+}
+
 pipButton.addEventListener('click', async () => {
   const player = document.querySelector("#player");
 
