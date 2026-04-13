@@ -9,8 +9,8 @@ pipButton.addEventListener('click', async () => {
   // Open a Picture-in-Picture window.
   const pipWindow = await documentPictureInPicture.requestWindow({
     // Set the size of the Picture-in-Picture window to match the player size.
-    width: 320,
-    height: 275,
+    width: 350,
+    height: 340,
     disallowReturnToOpener: false,
     preferInitialWindowPlacement: true,
   }
@@ -159,8 +159,11 @@ pipButton.addEventListener('click', async () => {
   pipWindow.addEventListener("pagehide", (event) => {
     const playerContainer = document.querySelector("#playerContainer");
     const pipPlayer = event.target.querySelector("#player");
+    const pipVideo = pipPlayer.querySelector("#video");
     controls?.remove();
     topBar?.remove();
+    // Restore the controls attribute on the video element
+    pipVideo.setAttribute("controls", "");
     playerContainer.append(pipPlayer);
   });
   
